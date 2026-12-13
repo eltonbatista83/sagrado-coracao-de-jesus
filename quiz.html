@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descubra a oração que o seu coração mais precisa hoje</title>
+<style>
+  :root{
+    --marfim:#faf6ef; --vinho:#5e1224; --vinho2:#7a1a30; --dourado:#b8860b;
+    --dourado-claro:#d4af37; --texto:#3a2a2a; --suave:#7a6a63;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family: Georgia, 'Times New Roman', serif;
+    background: linear-gradient(180deg, #fdfaf3 0%, var(--marfim) 55%, #f3e9d7 100%);
+    color: var(--texto); min-height:100vh;
+    display:flex; flex-direction:column; align-items:center;
+    padding: 20px 16px 40px;
+  }
+  .wrap{ width:100%; max-width:520px; }
+  .progresso{ height:8px; background:#e8dcc4; border-radius:99px; overflow:hidden; margin:6px 0 26px; visibility:hidden;}
+  .progresso > div{ height:100%; width:0%; background:linear-gradient(90deg,var(--dourado),var(--dourado-claro)); border-radius:99px; transition:width .45s ease; }
+  .tela{ display:none; animation: surgir .45s ease; }
+  .tela.ativa{ display:block; }
+  @keyframes surgir{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
+  .coracao{ text-align:center; margin: 10px 0 6px; }
+  h1{ font-size:1.85rem; line-height:1.25; color:var(--vinho); text-align:center; margin-bottom:14px; }
+  h2{ font-size:1.5rem; line-height:1.3; color:var(--vinho); text-align:center; margin-bottom:22px; }
+  .sub{ text-align:center; color:var(--suave); font-size:1.05rem; line-height:1.55; margin-bottom:28px; }
+  .btn{
+    display:block; width:100%; border:none; cursor:pointer;
+    font-family:inherit; font-size:1.15rem; font-weight:bold;
+    padding:18px 20px; border-radius:14px; text-align:center; text-decoration:none;
+    background:linear-gradient(180deg,var(--vinho2),var(--vinho)); color:#fff;
+    box-shadow:0 6px 18px rgba(94,18,36,.28);
+  }
+  .btn:active{ transform:scale(.985); }
+  .opcao{
+    display:block; width:100%; cursor:pointer; text-align:left;
+    font-family:inherit; font-size:1.08rem; line-height:1.4;
+    padding:17px 18px; margin-bottom:12px; border-radius:14px;
+    background:#fffdf8; color:var(--texto);
+    border:2px solid #e3d3ae; transition:border-color .15s, background .15s;
+  }
+  .opcao:hover, .opcao:focus{ border-color:var(--dourado); background:#fdf6e3; }
+  .rodape{ text-align:center; color:var(--suave); font-size:.9rem; margin-top:18px; }
+  .passo{ text-align:center; color:var(--dourado); font-size:.95rem; letter-spacing:.12em; text-transform:uppercase; margin-bottom:10px; }
+  .carregando{ text-align:center; padding:70px 0; }
+  .carregando p{ font-size:1.2rem; color:var(--vinho); margin-top:22px; }
+  .anel{
+    width:64px; height:64px; margin:0 auto; border-radius:50%;
+    border:6px solid #e8dcc4; border-top-color:var(--dourado);
+    animation:girar 1s linear infinite;
+  }
+  @keyframes girar{ to{ transform:rotate(360deg);} }
+  .cartao{
+    background:#fffdf8; border:1px solid #e8dcc4; border-radius:18px;
+    padding:24px 22px; margin-bottom:20px;
+    box-shadow:0 4px 16px rgba(94,18,36,.07);
+  }
+  .cartao p{ font-size:1.06rem; line-height:1.6; margin-bottom:14px; }
+  .cartao p:last-child{ margin-bottom:0; }
+  ul.beneficios{ list-style:none; margin:6px 0 4px; }
+  ul.beneficios li{ font-size:1.06rem; line-height:1.5; padding:9px 0 9px 4px; border-bottom:1px solid #f0e4c8; }
+  ul.beneficios li:last-child{ border-bottom:none; }
+  .preco{ text-align:center; margin:22px 0 6px; }
+  .preco .de{ color:var(--suave); text-decoration:line-through; font-size:1.05rem; }
+  .preco .por{ color:var(--vinho); font-size:2.1rem; font-weight:bold; }
+  .preco .parcela{ color:var(--suave); font-size:.98rem; margin-top:2px; }
+  .garantia{
+    text-align:center; background:#fdf6e3; border:1px dashed var(--dourado);
+    border-radius:14px; padding:14px 16px; margin:18px 0 22px;
+    font-size:1rem; line-height:1.5;
+  }
+  .detalhes{ display:block; text-align:center; margin-top:16px; color:var(--vinho2); font-size:1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="progresso" id="progresso"><div id="barra"></div></div>
+
+  <!-- Tela 0: abertura -->
+  <section class="tela ativa" id="tela-0">
+    <div class="coracao" aria-hidden="true">
+      <svg width="92" height="92" viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="brilho" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#ffe9a8"/>
+            <stop offset="60%" stop-color="#f5c542" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#f5c542" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="48" fill="url(#brilho)"/>
+        <path d="M50 84 C22 62 14 46 14 33 C14 21 23 13 33 13 C41 13 47 18 50 24 C53 18 59 13 67 13 C77 13 86 21 86 33 C86 46 78 62 50 84 Z"
+              fill="#7a1a30" stroke="#b8860b" stroke-width="2.5"/>
+        <path d="M50 8 C46 14 44 17 44 21 C44 25 47 28 50 28 C53 28 56 25 56 21 C56 17 54 14 50 8 Z" fill="#e8a020"/>
+      </svg>
+    </div>
+    <h1>Descubra a oração que o seu coração mais precisa hoje</h1>
+    <p class="sub">Responda 5 perguntas rápidas e receba um caminho de oração feito para você, com a devoção ao Sagrado Coração de Jesus.</p>
+    <button class="btn" onclick="irPara(1)">Começar agora</button>
+    <p class="rodape">Leva menos de 1 minuto &bull; Gratuito</p>
+  </section>
+
+  <!-- Perguntas geradas pelo script -->
+  <div id="perguntas"></div>
+
+  <!-- Transição -->
+  <section class="tela" id="tela-transicao">
+    <div class="carregando">
+      <div class="anel"></div>
+      <p>Preparando o seu caminho de oração...</p>
+    </div>
+  </section>
+
+  <!-- Resultado -->
+  <section class="tela" id="tela-resultado">
+    <div class="coracao" aria-hidden="true">
+      <svg width="70" height="70" viewBox="0 0 100 100">
+        <path d="M50 84 C22 62 14 46 14 33 C14 21 23 13 33 13 C41 13 47 18 50 24 C53 18 59 13 67 13 C77 13 86 21 86 33 C86 46 78 62 50 84 Z"
+              fill="#7a1a30" stroke="#b8860b" stroke-width="2.5"/>
+        <path d="M50 8 C46 14 44 17 44 21 C44 25 47 28 50 28 C53 28 56 25 56 21 C56 17 54 14 50 8 Z" fill="#e8a020"/>
+      </svg>
+    </div>
+    <h1 id="res-titulo"></h1>
+    <div class="cartao">
+      <p id="res-texto"></p>
+      <p id="res-reforco"></p>
+    </div>
+    <div class="cartao">
+      <p><strong>É para isso que existe o Caminho do Sagrado Coração de Jesus:</strong></p>
+      <ul class="beneficios">
+        <li>📖 <strong>Ebook completo</strong> da devoção: história, promessas e como praticar</li>
+        <li>📱 <strong>Mini aplicativo</strong> com um encontro de oração para cada dia do ano</li>
+        <li>🙏 <strong>Terço, novenas</strong> e orações para a família</li>
+        <li>✍️ <strong>Diário</strong> para suas intenções e agradecimentos</li>
+      </ul>
+      <div class="preco">
+        <span class="de">De R$ 97</span><br>
+        <span class="por">por apenas R$ 37</span>
+        <div class="parcela">ou em até 12x no cartão &bull; Pix e boleto</div>
+      </div>
+      <div class="garantia">🕊️ <strong>7 dias de garantia incondicional.</strong><br>
+      Se não tocar o seu coração, devolvemos o seu dinheiro.</div>
+      <a class="btn" href="https://pay.hotmart.com/F108826480J">Quero começar a rezar</a>
+      <a class="detalhes" href="https://eltonbatista83.github.io/sagrado-coracao-de-jesus/">Ver todos os detalhes</a>
+    </div>
+    <p class="rodape">Pagamento seguro pela Hotmart</p>
+  </section>
+</div>
+
+<script>
+var perguntas = [
+  { texto: "Você costuma rezar todos os dias?",
+    opcoes: [
+      { t: "Sim, rezo todos os dias", v: "diario" },
+      { t: "Rezo de vez em quando", v: "asvezes" },
+      { t: "Quero rezar, mas não sei por onde começar", v: "comecar" },
+      { t: "Faz tempo que não rezo", v: "tempo" }
+    ]},
+  { texto: "O que mais dificulta a sua vida de oração hoje?",
+    opcoes: [
+      { t: "Não sei o que rezar, fico sem palavras", v: "palavras" },
+      { t: "Falta de tempo na correria do dia", v: "tempo" },
+      { t: "Começo animada, mas não consigo manter a constância", v: "constancia" },
+      { t: "Rezo, mas sinto que falta profundidade", v: "profundidade" }
+    ]},
+  { texto: "E hoje, o que mais pesa no seu coração?",
+    opcoes: [
+      { t: "Minha família (filhos, casamento, casa)", v: "familia" },
+      { t: "Ansiedade e preocupações", v: "consolo" },
+      { t: "Saúde minha ou de alguém que amo", v: "esperanca" },
+      { t: "Preciso de força para recomeçar", v: "recomeco" },
+      { t: "Quero agradecer e me aproximar mais de Deus", v: "gratidao" }
+    ]},
+  { texto: "Você conhece a devoção ao Sagrado Coração de Jesus?",
+    opcoes: [
+      { t: "Sim, já sou devota", v: "devota" },
+      { t: "Já ouvi falar, quero conhecer melhor", v: "conhecer" },
+      { t: "Ainda não conheço", v: "naoconheco" }
+    ]},
+  { texto: "Se você tivesse um caminho guiado de oração, dia após dia, você seguiria?",
+    opcoes: [
+      { t: "Sim, é exatamente o que eu preciso", v: "sim" },
+      { t: "Sim, se fosse simples e rápido", v: "simples" },
+      { t: "Talvez, quero saber mais", v: "talvez" }
+    ]}
+];
+
+var resultados = {
+  familia: {
+    titulo: "Seu caminho é rezar pela sua família, um dia de cada vez",
+    texto: "Quem carrega a família no coração sabe: não há oração mais poderosa do que a de uma mãe, uma esposa, uma filha que intercede todos os dias. Nas promessas do Sagrado Coração, Jesus promete abençoar as casas onde a Sua imagem for honrada e reunir as famílias divididas."
+  },
+  consolo: {
+    titulo: "Seu coração pede consolo — e o Sagrado Coração é refúgio",
+    texto: "Nas promessas feitas a Santa Margarida Maria, Jesus promete consolar os aflitos e ser refúgio seguro na hora da angústia. Um encontro de oração por dia, com palavras guiadas, ajuda o coração a descansar n'Ele em vez de carregar tudo sozinho."
+  },
+  esperanca: {
+    titulo: "Sua oração de hoje é de esperança e confiança",
+    texto: "Quando a saúde preocupa, a oração diária sustenta a esperança. A devoção ao Sagrado Coração ensina a entregar cada dia — inclusive os difíceis — nas mãos de Jesus, com a novena, o terço e reflexões feitas para esses momentos."
+  },
+  recomeco: {
+    titulo: "Todo recomeço começa com uma primeira oração",
+    texto: "Não importa há quanto tempo você não reza: o Sagrado Coração está sempre aberto para quem volta. Um caminho guiado, um dia de cada vez, transforma o recomeço em constância — sem culpa pelo que passou, só com o passo de hoje."
+  },
+  gratidao: {
+    titulo: "Um coração agradecido reza com mais profundidade",
+    texto: "Quem já reza e quer ir mais fundo encontra na devoção ao Sagrado Coração uma riqueza enorme: as 12 promessas, a primeira sexta-feira do mês, a reparação e um encontro novo para cada dia do ano, para nunca cair na rotina vazia."
+  }
+};
+
+var respostas = {};
+var container = document.getElementById('perguntas');
+
+perguntas.forEach(function(p, i){
+  var sec = document.createElement('section');
+  sec.className = 'tela';
+  sec.id = 'tela-' + (i + 1);
+  var html = '<p class="passo">Pergunta ' + (i + 1) + ' de ' + perguntas.length + '</p>';
+  html += '<h2>' + p.texto + '</h2>';
+  p.opcoes.forEach(function(o){
+    html += '<button class="opcao" onclick="responder(' + i + ', \'' + o.v + '\')">' + o.t + '</button>';
+  });
+  sec.innerHTML = html;
+  container.appendChild(sec);
+});
+
+function mostrar(id){
+  document.querySelectorAll('.tela').forEach(function(t){ t.classList.remove('ativa'); });
+  document.getElementById(id).classList.add('ativa');
+  window.scrollTo(0, 0);
+}
+
+function irPara(n){
+  var prog = document.getElementById('progresso');
+  prog.style.visibility = 'visible';
+  document.getElementById('barra').style.width = ((n - 1) / perguntas.length * 100) + '%';
+  mostrar('tela-' + n);
+}
+
+function responder(indice, valor){
+  respostas[indice] = valor;
+  if (indice + 1 < perguntas.length){
+    irPara(indice + 2);
+  } else {
+    document.getElementById('barra').style.width = '100%';
+    mostrar('tela-transicao');
+    setTimeout(mostrarResultado, 2200);
+  }
+}
+
+function mostrarResultado(){
+  var dor = respostas[2] || 'consolo';
+  var r = resultados[dor];
+  document.getElementById('res-titulo').textContent = r.titulo;
+  document.getElementById('res-texto').textContent = r.texto;
+
+  var reforco = '';
+  if (respostas[0] === 'comecar' || respostas[1] === 'palavras'){
+    reforco = 'E você não precisa saber o que dizer: o aplicativo guia você, palavra por palavra, todos os dias.';
+  } else if (respostas[1] === 'tempo'){
+    reforco = 'E cabe na sua rotina: são poucos minutos por dia, no seu celular, na hora que der.';
+  } else if (respostas[1] === 'constancia'){
+    reforco = 'E para não perder o ritmo: é um encontro por dia, e o aplicativo marca onde você parou.';
+  } else if (respostas[3] === 'naoconheco' || respostas[3] === 'conhecer'){
+    reforco = 'E se a devoção é nova para você, o ebook explica tudo desde o começo, de forma simples.';
+  } else {
+    reforco = 'Um encontro novo para cada dia do ano, para a sua oração nunca cair na rotina.';
+  }
+  document.getElementById('res-reforco').textContent = reforco;
+  document.getElementById('progresso').style.visibility = 'hidden';
+  mostrar('tela-resultado');
+}
+</script>
+</body>
+</html>
